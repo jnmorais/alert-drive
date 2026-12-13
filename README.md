@@ -22,13 +22,28 @@ O app também lembra o motorista de fazer pausas, respeitando os tetos legais de
 | Janela de resposta | 15 s | 15 s | 15 s |
 | Duração de cada etapa de escalonamento | 15 s | 10 s | 15 s |
 
-## Limites do protótipo
+## Limitações conhecidas
+
+### Limites do escopo
+
+São decisões do trabalho, não defeitos:
 
 - O app **não mede sonolência real**. A "fadiga" é simulada pela ausência de resposta do motorista a uma verificação periódica.
 - Os testes são feitos por **simulação com dados fictícios**. O projeto não exige nem incentiva testes com motorista real dirigindo.
 - **Sem dados biométricos**: não usa câmera nem reconhecimento facial. Todos os dados ficam só no aparelho, sem envio para servidor.
 - Com o veículo em movimento, o motorista **não precisa tocar no celular** (CTB, art. 252, parágrafo único). Ele responde dizendo "estou bem" ou "ok", com o reconhecimento de voz feito no próprio aparelho. A resposta por toque só é aceita com o veículo parado ou no modo simulação.
 - Funciona sem internet.
+
+### Limitações da versão atual
+
+- **Sem segundo plano:** durante a viagem, a tela fica ligada e o app precisa ficar aberto. O app não funciona em segundo plano nem com a tela bloqueada.
+- **Volume:** o app controla só o volume relativo do alerta (50%, 75% e 100% do volume do aparelho). Ele não garante a faixa de 50 a 90 dB e não avisa quando o volume de mídia do celular está baixo.
+- **Voz sintetizada:** a faixa de frequência da mensagem de voz depende do sintetizador do Android e não é controlada pelo app. Os tons de alerta são gerados pelo projeto em 1.000 Hz e 2.500 Hz.
+- **Reconhecimento de voz:** funciona só no aparelho, sem internet, e depende de o celular ter o pacote de idioma português instalado. O gesto no sensor de proximidade, previsto como opcional, não foi implementado.
+- **Pausas:** o fracionamento de pausas previsto no CTB não é tratado. Só uma parada contínua igual ou maior que a pausa mínima do perfil zera o tempo de direção.
+- **Testes das telas:** as telas não têm testes automatizados. Elas foram conferidas visualmente. A lógica de decisão (`src/core/`) tem 100% de cobertura, e o projeto todo tem 76,82% das linhas cobertas.
+- **Plataforma:** só o Android foi testado. O iOS não é alvo do protótipo.
+- Na abertura, a tela inicial mostra o perfil automóvel por uma fração de segundo antes de carregar o perfil salvo.
 
 ## Tecnologias
 
@@ -41,15 +56,20 @@ O app também lembra o motorista de fazer pausas, respeitando os tetos legais de
 - [EAS Build](https://expo.dev/eas) para gerar o aplicativo Android
 - Plataforma-alvo: Android
 
-## Como rodar
+## Instalação
 
-Pré-requisitos: Node.js 24 e npm. Para gerar o aplicativo, é preciso uma conta Expo com acesso ao projeto no EAS.
+### Requisitos
 
-O app completo, com a resposta por voz, precisa ser instalado como aplicativo próprio, gerado pelo EAS Build. O **Expo Go não serve**: ele não inclui o módulo nativo de reconhecimento de voz.
+- **Celular:** Android 13 ou mais novo. O app instala a partir do Android 7, mas a resposta por voz usa o reconhecimento contínuo no próprio aparelho, que a biblioteca de reconhecimento só oferece a partir do Android 13.
+- **Computador, para gerar o APK:** Node.js 24, npm e uma conta Expo com acesso ao projeto no EAS.
 
-Há duas formas de instalar.
+### Expo Go não suporta a resposta por voz
 
-**APK preview:** o app fica instalado sozinho no celular, sem depender do computador.
+O Expo Go não inclui o módulo nativo de reconhecimento de voz. Por isso, o app deve ser instalado como aplicativo próprio, gerado pelo EAS Build, de uma das duas formas abaixo.
+
+### APK preview
+
+O app fica instalado sozinho no celular, sem depender do computador. É a forma indicada para usar e avaliar o protótipo.
 
 ```bash
 npm install
@@ -57,9 +77,11 @@ npx eas-cli@27.6.0 login
 npx eas-cli@27.6.0 build --profile preview --platform android
 ```
 
-Ao final, o EAS mostra um link e um QR code para baixar o APK no celular.
+Ao final, o EAS mostra um link e um QR code para baixar o APK no celular. Na instalação, o Android pode pedir para permitir a instalação de apps de fontes desconhecidas.
 
-**Development build:** para desenvolver, com o código carregado do computador.
+### Development build
+
+Serve para desenvolver, com o código carregado do computador.
 
 ```bash
 npm install
@@ -92,9 +114,12 @@ npm run test:coverage
 Resultado esperado na versão atual:
 
 - 59 suítes de teste e 698 testes, todos aprovados;
-- 100% de cobertura em `src/core/`, a lógica de decisão do alerta.
+- 100% de cobertura em `src/core/`, a lógica de decisão do alerta;
+- 76,82% das linhas cobertas no projeto todo (`src/`), porque as telas não têm teste automatizado.
 
 O `npm run test:coverage` falha se a cobertura de `src/core/` ficar abaixo de 100%.
+
+No Windows, rode a cobertura pelo PowerShell ou pelo Prompt de Comando. No Git Bash, a letra do disco aparece minúscula (`c:\`), e o Jest não reconhece `src/core/` na regra dos 100%. O comando então termina com "Coverage data for ./src/core/ was not found", mesmo com os testes aprovados.
 
 Os seis cenários de simulação também fazem parte desses testes. Eles rodam nos três perfis, com o resultado esperado de cada um.
 
@@ -127,6 +152,42 @@ Os seis cenários de simulação também fazem parte desses testes. Eles rodam n
 
 Repita para os outros perfis e roteiros.
 
+## Evidências
+
+A pasta [`evidencias/`](evidencias/) guarda os resultados que comprovam os testes. O arquivo [`LEIAME.txt`](evidencias/LEIAME.txt) explica cada um e como reproduzi-los.
+
+| Arquivo | Conteúdo |
+|---|---|
+| `testes.txt` | Saída do `npx jest --ci`: 59 suítes e 698 testes aprovados |
+| `cobertura-resumo.txt` | Resumo da cobertura do projeto todo (reporter `text-summary` do Jest) |
+| `cobertura-resumo.json` | Cobertura arquivo por arquivo (reporter `json-summary` do Jest), com 100% em `src/core/` |
+| `alert-drive-historico-*.csv` | Histórico das viagens simuladas no celular, com o tempo até a resposta, a etapa máxima e o atraso de cada alerta |
+| `alert-drive-cenarios-*.csv` | Relatório dos 6 cenários nos 3 perfis, rodados no celular |
+
+Os resultados automáticos foram gerados na versão 1.0.1. Os dois CSVs são exportados do app instalado no celular, pelas telas Histórico e Simulação.
+
+## Versionamento
+
+O projeto segue a numeração `MAIOR.MENOR.CORREÇÃO`. A versão fica no `app.json` (`expo.version`, exibida pelo Android) e no `package.json`. Cada versão tem uma tag no Git.
+
+| Versão | Tag | Descrição | Commit |
+|---|---|---|---|
+| 1.0.0 | `v1.0.0` | Versão apresentada na defesa do TCC | `e524c90` |
+| 1.0.1 | `v1.0.1` | Ajustes pedidos pela banca: correção da vibração e pasta de evidências | último commit dos ajustes |
+
+Mudanças da versão 1.0.1:
+
+- **Vibração:** a permissão `android.permission.VIBRATE` passou a ser declarada no `app.json`. A lista de permissões do Android era escrita à mão e não a incluía. O APK já recebia essa permissão pelo modelo do Expo, e agora a declaração não depende mais dele.
+- **Evidências:** foi criada a pasta `evidencias/`, com o resultado da suíte, o resumo da cobertura e os relatórios exportados do celular.
+- **Documentação:** este README ganhou as seções Instalação, Limitações conhecidas, Evidências e Versionamento.
+- A lógica de decisão e os testes não mudaram.
+
+Para ver o código de uma versão:
+
+```bash
+git checkout v1.0.0
+```
+
 ## Scripts
 
 | Comando | O que faz |
@@ -152,6 +213,7 @@ __tests__/          teste da configuração do app (ícones e tela de abertura)
 assets/
   images/           ícones e logo
   sounds/           tons de alerta em WAV
+evidencias/         resultados dos testes e da cobertura e relatórios exportados do celular
 scripts/            gerador dos tons de alerta e seu teste
 src/
   app/              rotas do Expo Router (uma por tela)
