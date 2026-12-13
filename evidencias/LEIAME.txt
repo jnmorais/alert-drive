@@ -50,24 +50,6 @@ O Jest está configurado para falhar se o núcleo ficar abaixo de 100%.
 (C:\Users\...\alert-drive\src\...) foram trocados por caminhos relativos à raiz do
 projeto (src/...). Os números não foram alterados.
 
-alert-drive-historico-AAAA-MM-DD-HHMM.csv  (exportado do celular)
-------------------------------------------------------------------
-Histórico das viagens feitas no aplicativo instalado no celular, exportado pela
-tela Histórico. Uma linha por evento (verificação, pausa, aviso). Colunas:
-  viagem, perfil, modo, evento, data_hora, intervalo_min, motivos_reducao,
-  tempo_ate_resposta_s, etapa_maxima, nivel_simulado, parada_desde,
-  atraso_emissao_ms
-A coluna atraso_emissao_ms mostra, em milissegundos, o atraso entre o horário
-previsto de cada alerta e a sua emissão no aparelho (RNF05: meta abaixo de 1 s).
-
-alert-drive-cenarios-AAAA-MM-DD-HHMM.csv  (exportado do celular)
------------------------------------------------------------------
-Relatório dos 6 cenários de simulação (S1 a S6) rodados nos 3 perfis (caminhão,
-ônibus e automóvel) no celular, exportado pela tela Simulação, em "Rodar os 6
-cenários nos 3 perfis". Uma linha por verificação. Colunas:
-  cenario, perfil, verificacao, horario_simulado, tempo_de_viagem, intervalo_min,
-  motivos_reducao, tempo_ate_resposta_s, etapa_maxima, nivel_simulado
-
 
 COMO REPRODUZIR
 ===============

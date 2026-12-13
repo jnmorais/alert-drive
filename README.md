@@ -161,10 +161,8 @@ A pasta [`evidencias/`](evidencias/) guarda os resultados que comprovam os teste
 | `testes.txt` | Saída do `npx jest --ci`: 59 suítes e 698 testes aprovados |
 | `cobertura-resumo.txt` | Resumo da cobertura do projeto todo (reporter `text-summary` do Jest) |
 | `cobertura-resumo.json` | Cobertura arquivo por arquivo (reporter `json-summary` do Jest), com 100% em `src/core/` |
-| `alert-drive-historico-*.csv` | Histórico das viagens simuladas no celular, com o tempo até a resposta, a etapa máxima e o atraso de cada alerta |
-| `alert-drive-cenarios-*.csv` | Relatório dos 6 cenários nos 3 perfis, rodados no celular |
 
-Os resultados automáticos foram gerados na versão 1.0.1. Os dois CSVs são exportados do app instalado no celular, pelas telas Histórico e Simulação.
+Os resultados foram gerados na versão 1.0.1. Os seis cenários de simulação nos três perfis fazem parte da suíte, então o `testes.txt` também comprova a aprovação dos 18 casos.
 
 ## Versionamento
 
@@ -178,7 +176,7 @@ O projeto segue a numeração `MAIOR.MENOR.CORREÇÃO`. A versão fica no `app.j
 Mudanças da versão 1.0.1:
 
 - **Vibração:** a permissão `android.permission.VIBRATE` passou a ser declarada no `app.json`. A lista de permissões do Android era escrita à mão e não a incluía. O APK já recebia essa permissão pelo modelo do Expo, e agora a declaração não depende mais dele.
-- **Evidências:** foi criada a pasta `evidencias/`, com o resultado da suíte, o resumo da cobertura e os relatórios exportados do celular.
+- **Evidências:** foi criada a pasta `evidencias/`, com o resultado da suíte e o resumo da cobertura.
 - **Documentação:** este README ganhou as seções Instalação, Limitações conhecidas, Evidências e Versionamento.
 - A lógica de decisão e os testes não mudaram.
 
@@ -213,7 +211,7 @@ __tests__/          teste da configuração do app (ícones e tela de abertura)
 assets/
   images/           ícones e logo
   sounds/           tons de alerta em WAV
-evidencias/         resultados dos testes e da cobertura e relatórios exportados do celular
+evidencias/         resultados dos testes e da cobertura
 scripts/            gerador dos tons de alerta e seu teste
 src/
   app/              rotas do Expo Router (uma por tela)
