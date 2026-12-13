@@ -1,0 +1,8 @@
+npm notice run alert-drive@1.0.1 npx
+npm notice run jest --ci
+
+Test Suites: 59 passed, 59 total
+Tests:       698 passed, 698 total
+Snapshots:   0 total
+Time:        11.048 s
+Ran all test suites.

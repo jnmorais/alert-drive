@@ -1,0 +1,85 @@
+ALERT-DRIVE - EVIDÊNCIAS DOS TESTES (versão 1.0.1)
+==================================================
+
+Esta pasta guarda os resultados que comprovam os testes do protótipo Alert-Drive,
+apresentados na seção 6 do TCC. Os testes usam apenas dados fictícios (simulação),
+sem motorista real dirigindo.
+
+Origem dos resultados automáticos
+---------------------------------
+Data da geração:   09/12/2026
+Versão do app:     1.0.1 (gerados sobre o commit 5b9af61)
+Ambiente:          Windows 11, Node.js 24.16.0, npm 12.2.0
+Ferramenta:        Jest 30 com o preset jest-expo
+
+
+ARQUIVOS
+========
+
+testes.txt
+----------
+Saída completa do comando "npx jest --ci", rodado na raiz do projeto.
+Resultado: 59 suítes de teste e 698 testes, todos aprovados, nenhuma falha.
+As duas primeiras linhas ("npm notice run ...") são avisos do próprio npm e não
+fazem parte do resultado do Jest.
+
+cobertura-resumo.txt
+--------------------
+Resumo da cobertura de todo o código em src/, gerado pelo reporter "text-summary"
+do Jest. Mostra a porcentagem de instruções (Statements), ramos (Branches),
+funções (Functions) e linhas (Lines) executadas pelos testes:
+  Instruções  76,50% (1459 de 1907)
+  Ramos       77,78% (725 de 932)
+  Funções     74,77% (507 de 678)
+  Linhas      76,82% (1382 de 1799)
+As telas (src/screens/ e src/app/) não têm teste automatizado. Elas foram conferidas
+visualmente, por isso a cobertura geral fica abaixo de 100%.
+
+cobertura-resumo.json
+---------------------
+A mesma cobertura, arquivo por arquivo, gerada pelo reporter "json-summary" do Jest.
+A chave "total" traz o resumo geral e as demais trazem cada um dos 115 arquivos.
+O núcleo (src/core/, 21 arquivos), que contém toda a lógica de decisão do alerta,
+tem 100% em todos os critérios:
+  Instruções  100% (373 de 373)
+  Ramos       100% (263 de 263)
+  Funções     100% (120 de 120)
+  Linhas      100% (361 de 361)
+O Jest está configurado para falhar se o núcleo ficar abaixo de 100%.
+Única alteração feita depois da geração: os caminhos absolutos do computador
+(C:\Users\...\alert-drive\src\...) foram trocados por caminhos relativos à raiz do
+projeto (src/...). Os números não foram alterados.
+
+alert-drive-historico-AAAA-MM-DD-HHMM.csv  (exportado do celular)
+------------------------------------------------------------------
+Histórico das viagens feitas no aplicativo instalado no celular, exportado pela
+tela Histórico. Uma linha por evento (verificação, pausa, aviso). Colunas:
+  viagem, perfil, modo, evento, data_hora, intervalo_min, motivos_reducao,
+  tempo_ate_resposta_s, etapa_maxima, nivel_simulado, parada_desde,
+  atraso_emissao_ms
+A coluna atraso_emissao_ms mostra, em milissegundos, o atraso entre o horário
+previsto de cada alerta e a sua emissão no aparelho (RNF05: meta abaixo de 1 s).
+
+alert-drive-cenarios-AAAA-MM-DD-HHMM.csv  (exportado do celular)
+-----------------------------------------------------------------
+Relatório dos 6 cenários de simulação (S1 a S6) rodados nos 3 perfis (caminhão,
+ônibus e automóvel) no celular, exportado pela tela Simulação, em "Rodar os 6
+cenários nos 3 perfis". Uma linha por verificação. Colunas:
+  cenario, perfil, verificacao, horario_simulado, tempo_de_viagem, intervalo_min,
+  motivos_reducao, tempo_ate_resposta_s, etapa_maxima, nivel_simulado
+
+
+COMO REPRODUZIR
+===============
+Na raiz do projeto, depois de "npm install":
+
+  npx jest --ci
+  npx jest --ci --coverage --coverageReporters=json-summary --coverageReporters=text-summary
+
+O segundo comando grava o coverage-summary.json na pasta coverage/ e mostra o
+resumo no terminal.
+
+No Windows, rode os comandos no PowerShell ou no Prompt de Comando. No Git Bash,
+a letra do disco aparece minúscula (c:\) e o Jest não reconhece a pasta src/core/
+na regra dos 100%. O comando então termina com "Coverage data for ./src/core/ was
+not found", embora os testes e a cobertura estejam corretos.
