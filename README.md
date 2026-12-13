@@ -42,6 +42,7 @@ São decisões do trabalho, não defeitos:
 - **Reconhecimento de voz:** funciona só no aparelho, sem internet, e depende de o celular ter o pacote de idioma português instalado. O gesto no sensor de proximidade, previsto como opcional, não foi implementado.
 - **Pausas:** o fracionamento de pausas previsto no CTB não é tratado. Só uma parada contínua igual ou maior que a pausa mínima do perfil zera o tempo de direção.
 - **Testes das telas:** as telas não têm testes automatizados. Elas foram conferidas visualmente. A lógica de decisão (`src/core/`) tem 100% de cobertura, e o projeto todo tem 76,82% das linhas cobertas.
+- **Vibração:** no aparelho testado (Moto G53, Android 14), a vibração dos alertas não foi acionada; a causa não foi identificada.
 - **Plataforma:** só o Android foi testado. O iOS não é alvo do protótipo.
 - Na abertura, a tela inicial mostra o perfil automóvel por uma fração de segundo antes de carregar o perfil salvo.
 
@@ -171,11 +172,11 @@ O projeto segue a numeração `MAIOR.MENOR.CORREÇÃO`. A versão fica no `app.j
 | Versão | Tag | Descrição | Commit |
 |---|---|---|---|
 | 1.0.0 | `v1.0.0` | Versão apresentada na defesa do TCC | `e524c90` |
-| 1.0.1 | `v1.0.1` | Ajustes pedidos pela banca: correção da vibração e pasta de evidências | último commit dos ajustes |
+| 1.0.1 | `v1.0.1` | Ajustes pedidos pela banca: declaração explícita da permissão de vibração e pasta de evidências | último commit dos ajustes |
 
 Mudanças da versão 1.0.1:
 
-- **Vibração:** a permissão `android.permission.VIBRATE` passou a ser declarada no `app.json`. A lista de permissões do Android era escrita à mão e não a incluía. O APK já recebia essa permissão pelo modelo do Expo, e agora a declaração não depende mais dele.
+- **Vibração:** a permissão `android.permission.VIBRATE` passou a ser declarada no `app.json`. A lista de permissões do Android era escrita à mão e não a incluía. O APK já recebia essa permissão pelo modelo do Expo, e agora a declaração não depende mais dele. A declaração **não resolveu a falha**: no aparelho testado, a vibração dos alertas continua sem funcionar (ver [Limitações da versão atual](#limitações-da-versão-atual)).
 - **Evidências:** foi criada a pasta `evidencias/`, com o resultado da suíte e o resumo da cobertura.
 - **Documentação:** este README ganhou as seções Instalação, Limitações conhecidas, Evidências e Versionamento.
 - A lógica de decisão e os testes não mudaram.
